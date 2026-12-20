@@ -244,6 +244,27 @@
       "published": "2021-02-08T00:00:00.000Z",
       "url": "https://sugitlab.medium.com/engineers-desk-setup-ddfa0b47cc32",
       "category": "LifeHack"
+    },
+    {
+      "type": "Zenn",
+      "title": "TechTrain、GitHub Copilot 導入しました",
+      "published": "2023-04-10T06:40:04.000Z",
+      "url": "https://zenn.dev/techtrain_blog/articles/techtrain-work-with-copilot",
+      "category": "Tech"
+    },
+    {
+      "type": "Zenn",
+      "title": "TechTrain、Linear導入しました",
+      "published": "2023-03-30T09:35:51.000Z",
+      "url": "https://zenn.dev/techtrain_blog/articles/techtrain-pdm-notion-linear",
+      "category": "Tech"
+    },
+    {
+      "type": "Zenn",
+      "title": "Flutterの歴史をちょっとだけ調べてみた",
+      "published": "2021-12-21T15:03:35.000Z",
+      "url": "https://zenn.dev/sugitlab/articles/flutter_history_talk_sugitlab",
+      "category": "Tech"
     }
   ]
 }
