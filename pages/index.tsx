@@ -16,9 +16,14 @@ const Home = ({ articles }: HomeProps) => (
       pageDescription="sugitがこのサイトや外部メディアで公開した記事の一覧です。"
     />
     <header className="mb-6 space-y-2">
-      <p lang="en" className="font-accent text-sg-2xl tracking-wide text-sg-green-600 dark:text-sg-green-300">
-        Making product that last.
-      </p>
+      <div className="space-y-1">
+        <p lang="en" className="font-accent text-sg-2xl tracking-wide text-sg-green-600 dark:text-sg-green-300">
+          Making product that last.
+        </p>
+        <p className="font-body text-sg-sm text-sg-gray-600 dark:text-sg-gray-300">
+          長く使われるプロダクトをつくる。
+        </p>
+      </div>
       <h1 className="font-display text-sg-3xl font-bold tracking-tight text-sg-gray-950 dark:text-sg-gray-100">
         ブログ
       </h1>
