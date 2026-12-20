@@ -78,7 +78,7 @@ export const getStaticProps: GetStaticProps<SlidesProps> = async ({ revalidateRe
     decks = slideDecks;
   }
 
-  return { props: { decks }, revalidate: 15 * 60 };
+  return { props: { decks }, revalidate: 24 * 60 * 60 };
 };
 
 Slides.getLayout = function getlayout(page: React.ReactElement) {
