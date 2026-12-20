@@ -1,6 +1,7 @@
 import json from "./articles.json";
 
 export type CategoryType = "Tech" | "LifeHack" | "PM" | "Other";
+
 export function getCategoryColor(category: CategoryType): string {
   switch (category) {
     case "Tech":
@@ -15,22 +16,23 @@ export function getCategoryColor(category: CategoryType): string {
   }
 }
 
-export type ArticleType = "Zenn" | "Qiita" | "Medium" | "note" | "Post";
+export type ArticleType = "Zenn" | "Qiita" | "Medium" | "note" | "Post" | "Blog";
+
 export type Article = {
   type: ArticleType;
   title: string;
   published: string;
   url: string;
-  category: CategoryType;
+  category?: CategoryType;
+  icon?: string;
 };
 
 export function getArticles(): Article[] {
   const articles = json.articles as Article[];
 
-  // Sort by published date (needs to convert date string to actual Date type.
-  articles.sort(
-    (a, b) => new Date(b.published).getTime() - new Date(a.published).getTime()
-  );
-
-  return articles;
+  return articles.map((article) => ({
+    ...article,
+    // Some older entries include milliseconds but omit the seconds field.
+    published: article.published.replace(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?=\.)/, "$1:00"),
+  }));
 }

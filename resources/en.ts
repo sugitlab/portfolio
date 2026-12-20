@@ -6,7 +6,7 @@ const en = {
   INTRODUCTION:
     "Software Engineer. Make mobile apps with Flutter and make web (apps/pages) with React. Programming is just for my relaxation.",
   ARTICLES: "Articles",
-  PROFILE: "Profile",
+  PROFILE: "About the author",
   BLOG: "Blog",
   SLIDE_DECK: "Slide Deck",
   TWITTER: twitter_en,

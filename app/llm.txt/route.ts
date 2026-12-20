@@ -6,13 +6,11 @@ export async function GET() {
   
   const header = `# sugitlab.dev
 
-Portfolio and blog of sugitlab (Sugit).
-Software Engineer based in SHIGA, Japan.(Next to Kyoto.)
+Blog by sugitlab (Sugit).
 
 ## Key Pages
-- ${SITE_URL}/: Home
-- ${SITE_URL}/profile: About me
-- ${SITE_URL}/blog: Technical articles
+- ${SITE_URL}/: Blog
+- ${SITE_URL}/profile: About the author
 
 ## Recent Posts
 `;

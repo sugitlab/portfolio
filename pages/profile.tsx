@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import Layout from "../components/layout";
+import BlogLayout from "../components/blog_layout";
+import ProfileCard from "../components/profile_card";
 import Seo from "../components/seo";
 import { useLocale } from "../hooks/locale";
 
@@ -150,17 +151,20 @@ const ProfileLine = () => {
 const Profile = () => {
   return (
     <>
-      <Seo pageTitle="Profile" pageDescription="Profile for sugit." />
-      {/* Section header */}
+      <Seo pageTitle="著者について" pageDescription="sugitの自己紹介と経歴。" />
+      <h1 className="mb-6 font-display text-sg-3xl font-bold tracking-tight text-sg-gray-950 dark:text-sg-gray-100">
+        著者について
+      </h1>
       <div className="mb-8">
-        <p className="font-display font-bold text-sg-xs text-sg-green-600 dark:text-sg-green-300 tracking-widest uppercase mb-1">
-          Profile
-        </p>
-        <h1 className="font-display font-bold text-sg-2xl text-sg-gray-950 dark:text-sg-gray-100 tracking-tight">
-          プロフィール
-        </h1>
+        <ProfileCard />
       </div>
       <ProfileLine />
+      <Link
+        href="/slides"
+        className="font-bold text-sg-green-600 underline underline-offset-4 dark:text-sg-green-300"
+      >
+        登壇スライドを見る
+      </Link>
     </>
   );
 };
@@ -168,5 +172,5 @@ const Profile = () => {
 export default Profile;
 
 Profile.getLayout = function getlayout(page: React.ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <BlogLayout>{page}</BlogLayout>;
 };

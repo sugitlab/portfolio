@@ -1,74 +1,43 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FcIdea } from "react-icons/fc";
 import Chip from "./article_chip";
-import { Article, ArticleType } from "../lib/article";
+import { getIcon } from "./icon";
+import type { Article } from "../lib/article";
 
-type CardHeaderProps = {
-  height: number;
-  width: number;
-  type: ArticleType;
+const platformIcons = {
+  Zenn: "/media/zenn.svg",
+  Qiita: "/media/qiita.png",
+  Medium: "/media/Medium.svg",
+  note: "/media/note.svg",
 };
 
-const CardHeader = (props: CardHeaderProps) => {
-  let path: string | undefined = "/media";
-  switch (props.type) {
-    case "Zenn":
-      path += "/zenn.svg";
-      break;
-    case "Qiita":
-      path += "/qiita.png";
-      break;
-    case "Medium":
-      path += "/Medium.svg";
-      break;
-    case "note":
-      path += "/note.svg";
-      break;
-    default:
-      path = undefined;
-      break;
-  }
-
-  return path === undefined ? (
-    <div className="flex justify-center items-center m-auto">
-      <FcIdea size="36" />
-    </div>
-  ) : (
-    <Image
-      className="block m-auto"
-      height={props.height}
-      width={props.width}
-      style={{ objectFit: "contain" }}
-      src={path}
-      alt="Icon"
-    />
-  );
-};
-
-const ArticleCard = (props: Article) => {
-  const dateStr = props.published.slice(0, 10);
+const ArticleCard = ({ type, title, published, url, category, icon }: Article) => {
+  const platformIcon = type === "Blog" || type === "Post" ? null : platformIcons[type];
+  const source = type === "Blog" ? "このブログ" : type === "Post" ? new URL(url).hostname : type;
+  const date = published.slice(0, 10);
 
   return (
-    <Link href={props.url} passHref>
-      <div className="group flex flex-row items-center gap-4 p-4 rounded-sg-lg border border-white/80 bg-white/80 dark:bg-sg-dark-surface/80 dark:border-white/10 hover:border-sg-green-300/70 hover:shadow-sg-md transition-all duration-300 cursor-pointer backdrop-blur-sm">
-        {/* Icon */}
-        <div className="flex justify-center items-center w-12 h-12 rounded-2xl bg-sg-green-100/80 dark:bg-sg-dark-subtle flex-shrink-0 ring-1 ring-sg-green-200/70 dark:ring-white/10">
-          <CardHeader height={32} width={32} type={props.type} />
-        </div>
-        {/* Content */}
-        <div className="flex flex-col gap-1 min-w-0 flex-1">
-          <p className="font-body font-bold text-sg-base text-sg-gray-950 dark:text-sg-gray-100 line-clamp-2 leading-snug group-hover:text-sg-green-600 dark:group-hover:text-sg-green-300 transition-colors duration-200">
-            {props.title}
-          </p>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-sg-xs text-sg-gray-500 tracking-wide">
-              {dateStr}
-            </span>
-            <Chip category={props.category} />
-          </div>
-        </div>
-      </div>
+    <Link
+      href={url}
+      className="group flex items-center gap-3 rounded-sg-lg border border-white/80 bg-white/80 p-4 transition-colors duration-200 hover:border-sg-green-300 dark:border-white/10 dark:bg-sg-dark-surface/80 dark:hover:border-sg-green-300/70 sm:gap-4"
+    >
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sg-md bg-sg-green-100/80 dark:bg-sg-dark-subtle sm:h-12 sm:w-12" aria-hidden="true">
+        {platformIcon ? (
+          <Image src={platformIcon} alt="" width={28} height={28} className="object-contain" />
+        ) : (
+          getIcon(type === "Blog" ? icon : "idea", 28)
+        )}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="break-words font-body text-sg-base font-bold leading-snug text-sg-gray-950 transition-colors duration-200 group-hover:text-sg-green-600 dark:text-sg-gray-100 dark:group-hover:text-sg-green-300">
+          {title}
+        </span>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sg-xs text-sg-gray-600 dark:text-sg-gray-300">
+          <time dateTime={date} className="font-mono">{date}</time>
+          <span>{source}</span>
+          {category && <Chip category={category} />}
+        </span>
+      </span>
     </Link>
   );
 };

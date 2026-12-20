@@ -1,52 +1,52 @@
-import React from 'react'
-import type { GetStaticProps } from 'next'
-import Layout from '../components/layout'
-import Seo from '../components/seo'
-import ArticleCard from '../components/article_card'
-import { getArticles, Article } from '../lib/article'
+import type { GetStaticProps } from "next";
+import ArticleCard from "../components/article_card";
+import BlogLayout from "../components/blog_layout";
+import Seo from "../components/seo";
+import { getArticles, type Article } from "../lib/article";
+import { getAllPostsInfo } from "../lib/posts";
 
-const Articles = ({ articles }: { articles: Article[] }) => {
-  return (
-    <div className="flex flex-col gap-3">
-      {articles.map((data, index) => {
-        return <ArticleCard key={index} {...data} />
-      })}
-    </div>
-  )
-}
+type HomeProps = {
+  articles: Article[];
+};
 
-const Home = ({ allArticles }: { allArticles: Article[] }) => {
-  return (
-    <>
-      <Seo
-        pageTitle="Home"
-        pageDescription="List of published articles on social medias."
-      />
-      {/* Section header */}
-      <div className="mb-6">
-        <p className="font-display font-bold text-sg-xs text-sg-green-600 dark:text-sg-green-300 tracking-widest uppercase mb-1">
-          Articles
-        </p>
-        <h1 className="font-display font-bold text-sg-2xl text-sg-gray-950 dark:text-sg-gray-100 tracking-tight">
-          書いたもの
-        </h1>
-      </div>
-      <Articles articles={allArticles} />
-    </>
-  )
-}
+const Home = ({ articles }: HomeProps) => (
+  <>
+    <Seo
+      pageTitle="ブログ"
+      pageDescription="sugitがこのサイトや外部メディアで公開した記事の一覧です。"
+    />
+    <h1 className="mb-6 font-display text-sg-3xl font-bold tracking-tight text-sg-gray-950 dark:text-sg-gray-100">
+      ブログ
+    </h1>
+    <ul className="flex flex-col gap-3">
+      {articles.map((article) => (
+        <li key={article.url}>
+          <ArticleCard {...article} />
+        </li>
+      ))}
+    </ul>
+  </>
+);
 
-export default Home
+export default Home;
 
-export const getStaticProps: GetStaticProps = async () => {
-  const allArticles = getArticles()
-  return {
-    props: {
-      allArticles,
-    },
-  }
-}
+export const getStaticProps: GetStaticProps<HomeProps> = async () => {
+  const posts = await getAllPostsInfo();
+  const blogArticles: Article[] = posts.map(({ title, date, slug, icon }) => ({
+    type: "Blog",
+    title,
+    published: date.toISOString(),
+    url: "/posts/" + slug,
+    icon: icon ?? "info",
+  }));
 
-Home.getLayout = function getlayout(page: React.ReactElement) {
-  return <Layout>{page}</Layout>
-}
+  const articles = [...getArticles(), ...blogArticles].sort(
+    (a, b) => Date.parse(b.published) - Date.parse(a.published)
+  );
+
+  return { props: { articles } };
+};
+
+Home.getLayout = function getLayout(page: React.ReactElement) {
+  return <BlogLayout>{page}</BlogLayout>;
+};
