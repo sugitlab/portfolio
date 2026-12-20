@@ -30,7 +30,7 @@ export default function Navbar({ noLink }: NavbarProps) {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/70 bg-white/75 backdrop-blur-md dark:border-white/10 dark:bg-sg-dark-base/75">
-      <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3 md:px-6">
+      <div className="mx-auto flex w-full max-w-3xl items-center gap-1 px-4 py-3 sm:gap-3 md:px-6">
         <Link
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
@@ -38,15 +38,20 @@ export default function Navbar({ noLink }: NavbarProps) {
         >
           sugitlab<span className="text-sg-green-500 dark:text-sg-green-200">.</span>
         </Link>
-        {!noLink && (
-          <Link
-            href="/profile"
-            aria-current={pathname === "/profile" ? "page" : undefined}
-            className="rounded-full px-3 py-2 font-display text-sg-sm font-bold text-sg-gray-700 transition-colors duration-200 hover:bg-sg-green-100 aria-[current=page]:bg-sg-green-100 dark:text-sg-gray-300 dark:hover:bg-sg-dark-subtle dark:aria-[current=page]:bg-sg-dark-subtle"
-          >
-            {t.PROFILE}
-          </Link>
-        )}
+        {!noLink &&
+          [
+            { href: "/slides", label: t.SLIDE_DECK },
+            { href: "/profile", label: t.PROFILE },
+          ].map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className="shrink-0 whitespace-nowrap rounded-full px-2 py-2 font-display text-sg-sm font-bold text-sg-gray-700 transition-colors duration-200 hover:bg-sg-green-100 aria-[current=page]:bg-sg-green-100 sm:px-3 dark:text-sg-gray-300 dark:hover:bg-sg-dark-subtle dark:aria-[current=page]:bg-sg-dark-subtle"
+            >
+              {label}
+            </Link>
+          ))}
         <DarkModeButton />
       </div>
     </nav>
