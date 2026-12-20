@@ -31,7 +31,7 @@ export function generateRssXml(posts: PostDataType[]): string {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>sugitlab - Blog</title>
-    <link>${SITE_URL}/blog</link>
+    <link>${SITE_URL}/</link>
     <description>Blog posts by sugit</description>
     <language>ja</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>

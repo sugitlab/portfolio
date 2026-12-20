@@ -63,7 +63,7 @@ const TechLinks = () => {
 const Profile = () => {
   const { t } = useLocale();
   return (
-    <div className="w-full md:w-72 flex-shrink-0">
+    <div>
       <div className="bg-white/80 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-white/10 rounded-sg-lg p-6 shadow-sg-md backdrop-blur-sm">
         {/* Avatar + Name */}
         <div className="flex items-center gap-3 pb-4 border-b border-sg-green-100 dark:border-white/10">

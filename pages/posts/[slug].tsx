@@ -13,10 +13,10 @@ import { SITE_URL } from "../../lib/constants";
 const BackTo = () => {
   return (
     <div className="flex py-4">
-      <Link href={"/blog"} locale="" passHref>
+      <Link href="/">
         <span className="flex items-center gap-2 font-display font-bold text-sg-sm text-sg-gray-500 dark:text-sg-gray-300 hover:text-sg-green-600 dark:hover:text-sg-green-300 transition-colors duration-200 cursor-pointer">
           <TiArrowBack size={20} />
-          Back to Blog
+          記事一覧に戻る
         </span>
       </Link>
     </div>
