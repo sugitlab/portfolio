@@ -1,9 +1,9 @@
 // @ts-check
 /**
- * Fetch note and Zenn articles via their official RSS/Atom feeds
+ * Fetch note and Zenn articles via their official feeds
  * and update lib/articles.json.
  *
- * - RSS feeds return only recent items, so existing articles are always
+ * - Some feeds contain only recent items, so existing articles are always
  *   preserved; new items are appended.
  * - Existing articles keep their manually assigned category.
  * - New articles get category inferred from tags + title.
@@ -48,121 +48,101 @@ function inferCategory(tags, title) {
   return "Other";
 }
 
-// ---- note.com (RSS 2.0) ----
-
-async function fetchNoteRSS() {
-  const url = `https://note.com/${NOTE_USERNAME}/rss`;
-  const res = await fetch(url, { headers: { "User-Agent": "portfolio-fetch-bot/1.0" } });
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-  const xml = await res.text();
-  const $ = load(xml, { xmlMode: true });
-
-  return $("item")
-    .map((_, el) => ({
-      title: $(el).find("title").text(),
-      url: $(el).find("link").text().trim(),
-      // pubDate → ISO 8601
-      published: new Date($(el).find("pubDate").text()).toISOString(),
-      tags: $(el)
-        .find("category")
-        .map((_, cat) => $(cat).text())
-        .get(),
-    }))
-    .get()
-    .filter((item) => item.url);
+/**
+ * Canonicalize article links to avoid duplicates from feed tracking URLs.
+ * @param {string} link
+ */
+function canonicalUrl(link) {
+  if (!URL.canParse(link)) return null;
+  const url = new URL(link);
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  return url.origin + url.pathname.replace(/\/$/, "");
 }
 
-// ---- Zenn (Atom) ----
+/**
+ * @param {string} feedUrl
+ * @param {string} articleOrigin
+ */
+async function fetchFeed(feedUrl, articleOrigin) {
+  const response = await fetch(feedUrl, {
+    headers: { "User-Agent": "portfolio-fetch-bot/1.0" },
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status + ": " + feedUrl);
 
-async function fetchZennFeed() {
-  const url = `https://zenn.dev/${ZENN_USERNAME}/feed`;
-  const res = await fetch(url, { headers: { "User-Agent": "portfolio-fetch-bot/1.0" } });
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-  const xml = await res.text();
-  const $ = load(xml, { xmlMode: true });
+  const $ = load(await response.text(), { xmlMode: true });
+  if ($("rss > channel, feed").length !== 1) {
+    throw new Error("Invalid feed: " + feedUrl);
+  }
 
-  return $("entry")
-    .map((_, el) => ({
-      title: $(el).find("title").text(),
-      url: $(el).find("link").attr("href") ?? "",
-      published: $(el).find("published").text(),
-      tags: $(el)
-        .find("category")
-        .map((_, cat) => $(cat).attr("term") ?? "")
-        .get(),
-    }))
-    .get()
-    .filter((item) => item.url);
+  const items = $("rss > channel > item, feed > entry");
+  const articles = items.toArray().flatMap((element) => {
+    const item = $(element);
+    const title = item.children("title").text().trim();
+    const links = item.children("link");
+    const href =
+      links.filter('[rel="alternate"]').first().attr("href") ??
+      links.first().attr("href") ??
+      links.first().text().trim();
+    const url = canonicalUrl(href);
+    const published = Date.parse(item.children("pubDate, published").first().text().trim());
+    if (!title || !url || !url.startsWith(articleOrigin + "/") || !Number.isFinite(published)) {
+      return [];
+    }
+
+    const tags = item.children("category").map((_, element) => {
+      const category = $(element);
+      return category.attr("term") ?? category.text();
+    }).get();
+    return [{ title, url, published: new Date(published).toISOString(), tags }];
+  });
+
+  if (items.length > 0 && articles.length === 0) {
+    throw new Error("Feed contains no valid articles: " + feedUrl);
+  }
+  return articles;
 }
-
-// ---- Main ----
 
 async function main() {
   const current = JSON.parse(readFileSync(ARTICLES_PATH, "utf8"));
   /** @type {Array<{ type: string; title: string; published: string; url: string; category: string }>} */
-  const existing = current.articles;
+  const articles = current.articles;
+  const knownUrls = new Set(articles.map(({ url }) => canonicalUrl(url)));
+  const sources = [
+    { type: "note", origin: "https://note.com", url: "https://note.com/" + NOTE_USERNAME + "/rss" },
+    { type: "Zenn", origin: "https://zenn.dev", url: "https://zenn.dev/" + ZENN_USERNAME + "/feed?all=1" },
+  ];
+  const results = await Promise.allSettled(sources.map(({ url, origin }) => fetchFeed(url, origin)));
 
-  // Build maps from existing articles (URL → article) to preserve categories
-  const noteByUrl = new Map(
-    existing.filter((a) => a.type === "note").map((a) => [a.url, a])
-  );
-  const zennByUrl = new Map(
-    existing.filter((a) => a.type === "Zenn").map((a) => [a.url, a])
-  );
-  const otherArticles = existing.filter(
-    (a) => a.type !== "note" && a.type !== "Zenn"
-  );
-
-  console.log("[note] Fetching RSS feed…");
-  console.log("[Zenn] Fetching Atom feed…");
-  const [noteItems, zennItems] = await Promise.all([
-    fetchNoteRSS(),
-    fetchZennFeed(),
-  ]);
-  console.log(`[note] ${noteItems.length} items in feed.`);
-  console.log(`[Zenn] ${zennItems.length} items in feed.`);
-
-  // Add only new articles (RSS returns recent items only, so we accumulate)
-  let noteAdded = 0;
-  for (const item of noteItems) {
-    if (!noteByUrl.has(item.url)) {
-      noteByUrl.set(item.url, {
-        type: "note",
-        title: item.title,
-        published: item.published,
-        url: item.url,
-        category: inferCategory(item.tags, item.title),
-      });
-      noteAdded++;
-    }
+  if (results.every((result) => result.status === "rejected")) {
+    throw new AggregateError(results.map((result) => result.reason), "Both article feeds failed");
   }
 
-  let zennAdded = 0;
-  for (const item of zennItems) {
-    if (!zennByUrl.has(item.url)) {
-      zennByUrl.set(item.url, {
-        type: "Zenn",
-        title: item.title,
-        published: item.published,
-        url: item.url,
-        category: inferCategory(item.tags, item.title),
-      });
-      zennAdded++;
+  let totalAdded = 0;
+  for (const [index, result] of results.entries()) {
+    const { type } = sources[index];
+    if (result.status === "rejected") {
+      console.warn("[" + type + "] Feed unavailable:", result.reason);
+      continue;
     }
+
+    let added = 0;
+    for (const { title, url, published, tags } of result.value) {
+      if (knownUrls.has(url)) continue;
+      articles.push({ type, title, published, url, category: inferCategory(tags, title) });
+      knownUrls.add(url);
+      added += 1;
+    }
+    totalAdded += added;
+    console.log("[" + type + "] +" + added + " new articles.");
   }
 
-  const updated = {
-    articles: [
-      ...[...noteByUrl.values()],
-      ...[...zennByUrl.values()],
-      ...otherArticles,
-    ],
-  };
-  writeFileSync(ARTICLES_PATH, JSON.stringify(updated, null, 2) + "\n", "utf8");
-  console.log(`Done. note: +${noteAdded} new, Zenn: +${zennAdded} new.`);
+  if (totalAdded > 0) {
+    writeFileSync(ARTICLES_PATH, JSON.stringify({ ...current, articles }, null, 2) + "\n", "utf8");
+  }
 }
 
 main().catch((err) => {
   console.error(err);
-  process.exit(1);
+  process.exitCode = 1;
 });
