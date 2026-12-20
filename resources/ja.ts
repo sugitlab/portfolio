@@ -5,8 +5,8 @@ const ja = {
   PROFILE_NAME: "Sugit",
   INTRODUCTION:
     "PM・エンジニア。京都-滋賀でのんびり自由気ままに田舎暮らしをしながら、フルリモートで働いています。作りたいものを作りたいときに作る。ワクワクが原動力。",
-  ARTICLES: "書いたもの",
-  PROFILE: "著者について",
+  ARTICLES: "記事",
+  PROFILE: "著者",
   BLOG: "ブログ",
   SLIDE_DECK: "スライド",
   TWITTER: twitter_ja,
