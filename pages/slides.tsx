@@ -1,8 +1,9 @@
 import React from "react";
+import type { GetStaticProps } from "next";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import Layout from "../components/layout";
 import Seo from "../components/seo";
-import { slideDecks, SlideDeck } from "../lib/slides";
+import { getSlideDecks, slideDecks, type SlideDeck } from "../lib/slides";
 
 const SlideCard = (props: SlideDeck) => {
   return (
@@ -12,14 +13,16 @@ const SlideCard = (props: SlideDeck) => {
       rel="noopener noreferrer"
       className="group block overflow-hidden rounded-sg-lg border border-white/80 bg-white/80 shadow-sg-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-sg-green-300/70 hover:shadow-sg-md dark:border-white/10 dark:bg-sg-dark-surface/80"
     >
-      <div className="aspect-video overflow-hidden bg-sg-green-100 dark:bg-sg-dark-subtle">
-        <img
-          src={props.image}
-          alt={props.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-      </div>
+      {props.image && (
+        <div className="aspect-video overflow-hidden bg-sg-green-100 dark:bg-sg-dark-subtle">
+          <img
+            src={props.image}
+            alt={props.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
       <div className="flex flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">
           <h2 className="font-display text-sg-lg font-bold leading-snug text-sg-gray-950 transition-colors duration-200 group-hover:text-sg-green-600 dark:text-sg-gray-100 dark:group-hover:text-sg-green-300">
@@ -35,7 +38,11 @@ const SlideCard = (props: SlideDeck) => {
   );
 };
 
-const Slides = () => {
+type SlidesProps = {
+  decks: SlideDeck[];
+};
+
+const Slides = ({ decks }: SlidesProps) => {
   return (
     <>
       <Seo pageTitle="Slides" pageDescription="Slide decks by sugit." />
@@ -48,7 +55,7 @@ const Slides = () => {
         </h1>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        {slideDecks.map((deck) => (
+        {decks.map((deck) => (
           <SlideCard key={deck.url} {...deck} />
         ))}
       </div>
@@ -57,6 +64,22 @@ const Slides = () => {
 };
 
 export default Slides;
+
+export const getStaticProps: GetStaticProps<SlidesProps> = async ({ revalidateReason }) => {
+  let decks: SlideDeck[];
+  try {
+    decks = await getSlideDecks();
+  } catch (error) {
+    if (revalidateReason !== "build" && process.env.NODE_ENV !== "development") {
+      throw error;
+    }
+
+    console.warn("Using the saved slides list because Speaker Deck is unavailable.", error);
+    decks = slideDecks;
+  }
+
+  return { props: { decks }, revalidate: 15 * 60 };
+};
 
 Slides.getLayout = function getlayout(page: React.ReactElement) {
   return <Layout>{page}</Layout>;
