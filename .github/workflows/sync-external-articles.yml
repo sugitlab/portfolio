@@ -29,7 +29,8 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      - run: npm install --global pnpm@10 --ignore-scripts --no-audit --no-fund
+      - run: pnpm install --prod --frozen-lockfile --ignore-scripts
       - run: npm run fetch-articles
 
       - name: Save articles and check deployment
