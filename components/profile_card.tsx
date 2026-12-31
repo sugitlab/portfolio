@@ -64,9 +64,9 @@ const Profile = () => {
   const { t } = useLocale();
   return (
     <div>
-      <div className="bg-white/80 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-white/10 rounded-sg-lg p-6 shadow-sg-md backdrop-blur-sm">
+      <div className="bg-white/80 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-(--sg-color-border-default) rounded-sg-lg p-6 shadow-sg-md backdrop-blur-sm">
         {/* Avatar + Name */}
-        <div className="flex items-center gap-3 pb-4 border-b border-sg-green-100 dark:border-white/10">
+        <div className="flex items-center gap-3 pb-4 border-b border-sg-green-100 dark:border-(--sg-color-border-default)">
           <div className="relative w-14 h-14 rounded-full overflow-hidden ring-4 ring-sg-green-100 dark:ring-sg-dark-subtle flex-shrink-0">
             <Image
               className="block"
@@ -81,7 +81,7 @@ const Profile = () => {
             <p className="font-display font-bold text-sg-base text-sg-gray-800 dark:text-sg-gray-100 tracking-tight">
               {t.PROFILE_NAME}
             </p>
-            <p className="font-body text-sg-xs text-sg-gray-500 mt-0.5">
+            <p className="font-body text-sg-xs text-sg-gray-500 dark:text-sg-gray-400 mt-0.5">
               Creative Technologist
             </p>
           </div>
@@ -93,7 +93,7 @@ const Profile = () => {
         </p>
 
         {/* Social links */}
-        <div className="pb-3 border-b border-sg-green-100 dark:border-white/10">
+        <div className="pb-3 border-b border-sg-green-100 dark:border-(--sg-color-border-default)">
           <TechLinks />
         </div>
 

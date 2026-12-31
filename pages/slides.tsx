@@ -11,7 +11,7 @@ const SlideCard = (props: SlideDeck) => {
       href={props.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block overflow-hidden rounded-sg-lg border border-white/80 bg-white/80 shadow-sg-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-sg-green-300/70 hover:shadow-sg-md dark:border-white/10 dark:bg-sg-dark-surface/80"
+      className="group block overflow-hidden rounded-sg-lg border border-white/80 bg-white/80 shadow-sg-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-sg-green-300/70 hover:shadow-sg-md dark:border-(--sg-color-border-default) dark:bg-sg-dark-surface/80 dark:hover:border-(--sg-color-border-strong)"
     >
       {props.image && (
         <div className="aspect-video overflow-hidden bg-sg-green-100 dark:bg-sg-dark-subtle">

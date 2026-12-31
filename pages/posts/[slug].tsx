@@ -54,7 +54,7 @@ const Post = (props: PostProps) => {
         pageImgHeight={630}
       />
       <BackTo />
-      <article className="text-sg-gray-950 dark:text-sg-gray-100 znc bg-white/70 dark:bg-sg-dark-surface/60 rounded-sg-lg border border-white/80 dark:border-white/10 px-5 py-6 md:px-8 md:py-8 shadow-sg-sm backdrop-blur-sm">
+      <article className="text-sg-gray-950 dark:text-sg-gray-100 znc bg-white/70 dark:bg-sg-dark-surface/80 rounded-sg-lg border border-white/80 dark:border-(--sg-color-border-default) px-5 py-6 md:px-8 md:py-8 shadow-sg-sm backdrop-blur-sm">
         {/* Post header */}
         <div className="flex flex-row items-center gap-4 mb-4">
           <div className="w-16 flex-shrink-0">{getIcon(props.icon, 64)}</div>
@@ -62,7 +62,7 @@ const Post = (props: PostProps) => {
             {props.title}
           </h1>
         </div>
-        <p className="font-mono text-sg-xs text-sg-gray-500 tracking-wide mb-8 border-b border-sg-green-100 dark:border-white/10 pb-4">
+        <p className="font-mono text-sg-xs text-sg-gray-500 dark:text-sg-gray-400 tracking-wide mb-8 border-b border-sg-green-100 dark:border-(--sg-color-border-default) pb-4">
           {formattedDate}
         </p>
         <div dangerouslySetInnerHTML={{ __html: props.contentHtml }} />

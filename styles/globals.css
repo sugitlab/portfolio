@@ -71,10 +71,10 @@
 
   --color-sg-base:         #F8FBFA;
   --color-sg-surface:      #FFFFFF;
-  --color-sg-dark-base:    #10201F;
-  --color-sg-dark-surface: #162B2A;
-  --color-sg-dark-subtle:  #1D3634;
-  --color-sg-dark-muted:   #294B48;
+  --color-sg-dark-base:    #212A2E;
+  --color-sg-dark-surface: #2C373B;
+  --color-sg-dark-subtle:  #364447;
+  --color-sg-dark-muted:   #435356;
 
   /* ── Border Radius ── */
   --radius-sg-sm: 8px;
@@ -132,10 +132,12 @@
 
 /* ── Dark Mode Overrides ── */
 .dark {
-  --sg-color-bg-base:    #10201F;
-  --sg-color-bg-surface: #162B2A;
-  --sg-color-bg-subtle:  #1D3634;
-  --sg-color-bg-muted:   #294B48;
+  color-scheme: dark;
+
+  --sg-color-bg-base:    var(--color-sg-dark-base);
+  --sg-color-bg-surface: var(--color-sg-dark-surface);
+  --sg-color-bg-subtle:  var(--color-sg-dark-subtle);
+  --sg-color-bg-muted:   var(--color-sg-dark-muted);
   --sg-color-bg-inverse: var(--color-sg-gray-100);
 
   --sg-color-text-primary:   var(--color-sg-gray-100);
@@ -151,13 +153,13 @@
   --sg-color-brand-accent:         var(--color-sg-blue-200);
   --sg-color-brand-accent-hover:   var(--color-sg-lime-100);
 
-  --sg-color-border-default: rgba(233,238,242,0.10);
-  --sg-color-border-strong:  rgba(233,238,242,0.20);
+  --sg-color-border-default: rgb(219 233 230 / 9%);
+  --sg-color-border-strong:  rgb(189 212 207 / 32%);
   --sg-color-border-accent:  var(--color-sg-lime-200);
 
-  --shadow-sg-sm: 0 1px 2px rgba(0,0,0,0.3);
-  --shadow-sg-md: 0 4px 16px rgba(0,0,0,0.5);
-  --shadow-sg-lg: 0 8px 32px rgba(0,0,0,0.6);
+  --shadow-sg-sm: 0 4px 16px rgb(11 19 22 / 16%);
+  --shadow-sg-md: 0 10px 28px rgb(11 19 22 / 22%);
+  --shadow-sg-lg: 0 16px 40px rgb(11 19 22 / 28%);
 }
 
 /* ── Base Styles ── */
@@ -181,9 +183,9 @@
 
   .dark body {
     background:
-      radial-gradient(circle at 12% 0%, rgba(67, 175, 153, 0.16), transparent 30rem),
-      radial-gradient(circle at 88% 8%, rgba(115, 201, 229, 0.14), transparent 34rem),
-      linear-gradient(180deg, #0F1D1C 0%, var(--sg-color-bg-base) 60%, #0B1817 100%);
+      radial-gradient(circle at 10% 0%, rgb(161 228 209 / 13%), transparent 32rem),
+      radial-gradient(circle at 90% 8%, rgb(157 221 243 / 13%), transparent 34rem),
+      linear-gradient(180deg, #263135 0%, var(--sg-color-bg-base) 42%, #1C2529 100%);
   }
 
   *:focus-visible {
@@ -191,6 +193,24 @@
     outline-offset: 2px;
     border-radius: var(--radius-sg-sm);
   }
+}
+
+/* Zenn article content follows the site's theme toggle. */
+.dark .znc {
+  --c-bg-base: var(--sg-color-bg-surface);
+  --c-bg-dim: var(--sg-color-bg-subtle);
+  --c-bg-code: var(--sg-color-bg-subtle);
+  --c-bg-code-block: #182125;
+  --c-bg-warning: #39362F;
+  --c-bg-warning-icon: #80571F;
+  --c-bg-alert: #3C2D32;
+  --c-bg-alert-icon: #914859;
+  --c-border: var(--sg-color-border-default);
+  --c-border-emphasis: var(--sg-color-border-strong);
+  --c-gray-700: var(--sg-color-border-strong);
+  --c-gray-800: var(--sg-color-text-tertiary);
+  --c-text-subtle: var(--sg-color-text-secondary);
+  --c-text-link: var(--color-sg-blue-300);
 }
 
 /* ── Fade-in animation ── */

@@ -19,7 +19,7 @@ const ArticleCard = ({ type, title, published, url, category, icon }: Article) =
   return (
     <Link
       href={url}
-      className="group flex items-center gap-3 rounded-sg-lg border border-white/80 bg-white/80 p-4 transition-colors duration-200 hover:border-sg-green-300 dark:border-white/10 dark:bg-sg-dark-surface/80 dark:hover:border-sg-green-300/70 sm:gap-4"
+      className="group flex items-center gap-3 rounded-sg-lg border border-white/80 bg-white/80 p-4 transition-colors duration-200 hover:border-sg-green-300 dark:border-(--sg-color-border-default) dark:bg-sg-dark-surface/80 dark:hover:border-(--sg-color-border-strong) dark:hover:bg-sg-dark-surface sm:gap-4"
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sg-md bg-sg-green-100/80 dark:bg-sg-dark-subtle sm:h-12 sm:w-12" aria-hidden="true">
         {platformIcon ? (
