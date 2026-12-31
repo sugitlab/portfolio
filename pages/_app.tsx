@@ -2,6 +2,7 @@ import React from "react";
 import type { NextPage } from "next";
 import type { AppProps } from "next/app";
 import Head from "next/head";
+import QuestionBoxLink from "../components/question_box_link";
 import "../styles/globals.css";
 import 'zenn-content-css';
 
@@ -30,6 +31,7 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
         <meta name="viewport" property="og:title" />
       </Head>
       {getLayout(<Component {...pageProps} />)}
+      <QuestionBoxLink />
     </>
   );
 }
