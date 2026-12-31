@@ -28,10 +28,8 @@ const Home = ({ articles }: HomeProps) => (
         <h1 className="font-display text-sg-3xl font-bold tracking-tight text-sg-gray-950 dark:text-sg-gray-100">
           ブログ
         </h1>
-        <p className="font-body text-sg-sm text-sg-gray-600 dark:text-sg-gray-300">
-          sugitの脳内
-          <br />
-          nonai (←脳内の意味
+        <p className="font-accent text-sg-lg tracking-wide text-sg-gray-600 dark:text-sg-gray-300">
+          sugit nonai
         </p>
       </div>
     </header>
