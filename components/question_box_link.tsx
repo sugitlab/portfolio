@@ -1,3 +1,5 @@
+import { FcPackage } from "react-icons/fc";
+
 export default function QuestionBoxLink() {
   return (
     <a
@@ -7,13 +9,12 @@ export default function QuestionBoxLink() {
     >
       <span
         aria-hidden="true"
-        className="relative h-8 w-9 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-rotate-6"
+        className="relative size-8 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-rotate-6"
       >
-        <span className="absolute inset-x-[3px] bottom-[2px] h-[15px] rounded-b-[7px] border border-sg-green-600 bg-sg-green-200" />
-        <span className="absolute top-0 left-2.5 grid h-[18px] w-[17px] -rotate-12 place-items-center rounded-sm border border-sg-lime-300 bg-sg-lime-100 text-[11px] leading-none font-black text-sg-gray-800">
+        <FcPackage size={32} focusable="false" />
+        <span className="absolute inset-x-0 top-[13px] text-center text-sm leading-none font-black text-[#663900]">
           ?
         </span>
-        <span className="absolute inset-x-0 top-3.5 h-2 rounded-[4px] border border-sg-green-600 bg-sg-green-300" />
       </span>
       質問箱
     </a>
