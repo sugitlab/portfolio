@@ -19,7 +19,7 @@ const PrivateProfile = () => {
                     <p className="text-sm">※ ちゃんとしたプロフィール情報をお渡しするときのページです。<br />
                         リンクは貼らず、そっとしておいてください 🌱</p>
                 </div>
-                <div className="flex flex-col items-center justify-center bg-white/75 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-white/10 rounded-sg-lg p-6 shadow-sg-md backdrop-blur-sm">
+                <div className="flex flex-col items-center justify-center bg-white/75 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-(--sg-color-border-default) rounded-sg-lg p-6 shadow-sg-md backdrop-blur-sm">
                     <Image
                         src="/media/photo.jpg"
                         alt="Profile"

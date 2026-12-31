@@ -120,7 +120,7 @@ const ProfileLine = () => {
             {histories.map((item, index) => (
               <div
                 key={index}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 rounded-sg-md bg-white/75 dark:bg-sg-dark-subtle border border-white/80 dark:border-white/10"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 rounded-sg-md bg-white/75 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-(--sg-color-border-default)"
               >
                 <span className="font-body font-semibold text-sg-sm text-sg-gray-700 dark:text-sg-gray-200">
                   {item.link ? (
@@ -136,7 +136,7 @@ const ProfileLine = () => {
                     item.org
                   )}
                 </span>
-                <span className="font-display text-sg-xs text-sg-gray-500 dark:text-sg-gray-500 tracking-wide mt-1 sm:mt-0">
+                <span className="font-display text-sg-xs text-sg-gray-500 dark:text-sg-gray-400 tracking-wide mt-1 sm:mt-0">
                   {item.from} — {item.to}
                 </span>
               </div>

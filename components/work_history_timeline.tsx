@@ -15,7 +15,7 @@ const WorkHistoryTimeline = ({ entries }: Props) => {
                             className="absolute -left-[9px] flex items-center justify-center w-4 h-4 rounded-full bg-sg-green-400 ring-4 ring-white dark:ring-sg-dark-surface"
                             aria-hidden="true"
                         />
-                        <div className="p-4 border border-white/80 dark:border-white/10 rounded-sg-lg bg-white/80 dark:bg-sg-dark-surface/80 shadow-sg-sm backdrop-blur-sm">
+                        <div className="p-4 border border-white/80 dark:border-(--sg-color-border-default) rounded-sg-lg bg-white/80 dark:bg-sg-dark-surface/80 shadow-sg-sm backdrop-blur-sm">
                             <div className="text-xs font-mono text-sg-gray-500 dark:text-sg-gray-400 mb-1">
                                 {entry.period}
                             </div>
