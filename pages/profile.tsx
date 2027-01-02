@@ -136,7 +136,7 @@ const ProfileLine = () => {
                     item.org
                   )}
                 </span>
-                <span className="font-display text-sg-xs text-sg-gray-500 dark:text-sg-gray-400 tracking-wide mt-1 sm:mt-0">
+                <span className="mt-1 font-display text-sg-xs tracking-wide text-(--glass-muted) sm:mt-0">
                   {item.from} — {item.to}
                 </span>
               </div>
