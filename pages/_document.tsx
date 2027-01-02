@@ -23,7 +23,7 @@ export default function Document() {
         />
       </Head>
       <body>
-        <div className="h-full w-full min-h-screen min-w-[375px]">
+        <div className="h-full w-full min-h-screen">
           <Main />
           <NextScript />
         </div>

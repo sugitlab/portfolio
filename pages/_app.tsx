@@ -4,6 +4,7 @@ import type { AppProps } from "next/app";
 import Head from "next/head";
 import QuestionBoxLink from "../components/question_box_link";
 import "../styles/globals.css";
+import "../styles/glass.css";
 import 'zenn-content-css';
 
 type NextPageWithLayout = NextPage & {

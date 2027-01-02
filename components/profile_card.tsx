@@ -64,31 +64,31 @@ const Profile = () => {
   const { t } = useLocale();
   return (
     <div>
-      <div className="bg-white/80 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-(--sg-color-border-default) rounded-sg-lg p-6 shadow-sg-md backdrop-blur-sm">
+      <div className="glass-surface glass-frosted rounded-[1.75rem] p-6 sm:p-8">
         {/* Avatar + Name */}
         <div className="flex items-center gap-3 pb-4 border-b border-sg-green-100 dark:border-(--sg-color-border-default)">
-          <div className="relative w-14 h-14 rounded-full overflow-hidden ring-4 ring-sg-green-100 dark:ring-sg-dark-subtle flex-shrink-0">
+          <div className="glass-pill relative size-16 shrink-0 overflow-hidden rounded-full">
             <Image
               className="block"
               fill
-              sizes="56px"
+              sizes="64px"
               src="/avatar.png"
               alt="Avatar"
               style={{ objectFit: "cover" }}
             />
           </div>
           <div className="flex flex-col">
-            <p className="font-display font-bold text-sg-base text-sg-gray-800 dark:text-sg-gray-100 tracking-tight">
+            <p className="font-display text-sg-xl font-bold tracking-tight">
               {t.PROFILE_NAME}
             </p>
-            <p className="font-body text-sg-xs text-sg-gray-500 dark:text-sg-gray-400 mt-0.5">
+            <p className="mt-0.5 text-sg-sm text-(--glass-muted)">
               Creative Technologist
             </p>
           </div>
         </div>
 
         {/* Bio */}
-        <p className="font-body text-sg-sm text-sg-gray-600 dark:text-sg-gray-400 leading-relaxed pt-4 pb-3">
+        <p className="pt-4 pb-3 text-sg-base leading-relaxed text-(--glass-muted)">
           {t.INTRODUCTION}
         </p>
 

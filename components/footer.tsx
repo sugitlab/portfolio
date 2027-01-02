@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
-    <footer className="relative z-10 bg-white/40 dark:bg-sg-dark-base/40 border-t border-white/70 dark:border-(--sg-color-border-default) px-6 pt-6 pb-[calc(5rem_+_env(safe-area-inset-bottom))] sm:pb-[calc(1.5rem_+_env(safe-area-inset-bottom))] text-center backdrop-blur-sm">
-      <p className="font-display text-sg-xs text-sg-gray-600 dark:text-sg-gray-400 tracking-wide">
+    <footer className="mx-auto w-full max-w-6xl px-4 pt-4 pb-[calc(5rem_+_env(safe-area-inset-bottom))] text-center sm:px-6 sm:pb-8">
+      <p className="border-t border-(--glass-line) pt-5 font-display text-sg-xs tracking-wide text-(--glass-muted)">
         &copy; {new Date().getFullYear()} sugitlab. All rights reserved.
       </p>
     </footer>

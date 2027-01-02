@@ -1,6 +1,6 @@
 import type { GetStaticProps } from "next";
 import ArticleCard from "../components/article_card";
-import BlogLayout from "../components/blog_layout";
+import Layout from "../components/layout";
 import Seo from "../components/seo";
 import { getArticles, type Article } from "../lib/article";
 import { getAllPostsInfo } from "../lib/posts";
@@ -15,25 +15,28 @@ const Home = ({ articles }: HomeProps) => (
       pageTitle="ブログ"
       pageDescription="sugitがこのサイトや外部メディアで公開した記事の一覧です。"
     />
-    <header className="mb-6 space-y-2">
-      <div className="space-y-1">
-        <p lang="en" className="font-accent text-sg-2xl tracking-wide text-sg-green-600 dark:text-sg-green-300">
+    <header className="glass-surface glass-hero mb-7 sm:mb-9">
+      <div className="glass-lens-group" aria-hidden="true">
+        <span className="glass-lens glass-lens--back" />
+        <span className="glass-lens glass-lens--front" />
+        <span className="glass-lens glass-lens--small" />
+      </div>
+      <div>
+        <p lang="en" className="font-accent text-sg-lg tracking-wide text-(--glass-accent) sm:text-sg-2xl lg:text-sg-3xl">
           Making product that last.
         </p>
-        <p className="font-body text-sg-sm text-sg-gray-600 dark:text-sg-gray-300">
+        <p className="mt-1 text-sg-sm text-(--glass-muted)">
           長く使われるプロダクトをつくる。
         </p>
-      </div>
-      <div className="space-y-1">
-        <h1 className="font-display text-sg-3xl font-bold tracking-tight text-sg-gray-950 dark:text-sg-gray-100">
+        <h1 className="mt-4 font-display text-sg-4xl leading-[1.05] font-bold tracking-tight sm:mt-6 sm:text-[4.75rem]">
           ブログ
         </h1>
-        <p className="font-accent text-sg-lg tracking-wide text-sg-gray-600 dark:text-sg-gray-300">
+        <p className="mt-1.5 font-accent text-sg-lg tracking-wide text-(--glass-muted) sm:text-sg-xl">
           sugit nonai
         </p>
       </div>
     </header>
-    <ul className="flex flex-col gap-3">
+    <ul className="mx-auto flex max-w-4xl flex-col gap-3 sm:gap-3.5">
       {articles.map((article) => (
         <li key={article.url}>
           <ArticleCard {...article} />
@@ -63,5 +66,5 @@ export const getStaticProps: GetStaticProps<HomeProps> = async () => {
 };
 
 Home.getLayout = function getLayout(page: React.ReactElement) {
-  return <BlogLayout>{page}</BlogLayout>;
+  return <Layout>{page}</Layout>;
 };
