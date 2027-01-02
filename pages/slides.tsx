@@ -11,28 +11,25 @@ const SlideCard = (props: SlideDeck) => {
       href={props.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block overflow-hidden rounded-sg-lg border border-white/80 bg-white/80 shadow-sg-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-sg-green-300/70 hover:shadow-sg-md dark:border-(--sg-color-border-default) dark:bg-sg-dark-surface/80 dark:hover:border-(--sg-color-border-strong)"
+      className="glass-surface glass-interactive group block h-full rounded-[1.65rem] p-2"
     >
       {props.image && (
-        <div className="aspect-video overflow-hidden bg-sg-green-100 dark:bg-sg-dark-subtle">
+        <div className="aspect-video overflow-hidden rounded-[1.15rem] bg-sg-green-100 dark:bg-sg-dark-subtle">
           <img
             src={props.image}
             alt={props.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
           />
         </div>
       )}
-      <div className="flex flex-col gap-3 p-5">
+      <div className="px-4 pt-4 pb-5 sm:px-5">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="font-display text-sg-lg font-bold leading-snug text-sg-gray-950 transition-colors duration-200 group-hover:text-sg-green-600 dark:text-sg-gray-100 dark:group-hover:text-sg-green-300">
+          <h2 className="font-display text-sg-lg leading-snug font-bold group-hover:text-(--glass-accent)">
             {props.title}
           </h2>
-          <ArrowTopRightOnSquareIcon className="mt-1 h-5 w-5 flex-shrink-0 text-sg-gray-400 transition-colors duration-200 group-hover:text-sg-green-600 dark:text-sg-gray-300 dark:group-hover:text-sg-green-300" />
+          <ArrowTopRightOnSquareIcon aria-hidden="true" className="mt-1 size-5 shrink-0 text-(--glass-muted) group-hover:text-(--glass-accent)" />
         </div>
-        <p className="font-mono text-sg-xs tracking-wide text-sg-gray-500 dark:text-sg-gray-300">
-          Open slide deck
-        </p>
       </div>
     </a>
   );
@@ -46,14 +43,9 @@ const Slides = ({ decks }: SlidesProps) => {
   return (
     <>
       <Seo pageTitle="Slides" pageDescription="Slide decks by sugit." />
-      <div className="mb-8">
-        <p className="mb-1 font-display text-sg-xs font-bold uppercase tracking-widest text-sg-green-600 dark:text-sg-green-300">
-          Slides
-        </p>
-        <h1 className="font-display text-sg-2xl font-bold tracking-tight text-sg-gray-950 dark:text-sg-gray-100">
-          スライド
-        </h1>
-      </div>
+      <h1 className="mb-7 font-display text-sg-3xl font-bold tracking-tight sm:mb-9 sm:text-sg-5xl">
+        スライド
+      </h1>
       <div className="grid gap-5 sm:grid-cols-2">
         {decks.map((deck) => (
           <SlideCard key={deck.url} {...deck} />

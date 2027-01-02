@@ -1,0 +1,210 @@
+:root {
+  --glass-canvas:
+    radial-gradient(ellipse 46rem 31rem at 13% 10rem, #bef0e1 0%, transparent 85%),
+    radial-gradient(ellipse 47rem 34rem at 91% 15rem, #c8e1ff 0%, transparent 85%),
+    linear-gradient(150deg, #f7fbf8, #edf4fc 48rem, #f5fbfa 88rem);
+  --glass-fill: linear-gradient(145deg, #ffffffbc 5%, #f5fffc91 58%, #f5faff76);
+  --glass-fill-strong: linear-gradient(145deg, #ffffffde, #edf8f8ba);
+  --glass-fill-hover: linear-gradient(145deg, #fffffff4, #edfafdcb);
+  --glass-border: #ffffffe6;
+  --glass-border-hover: #ffffff;
+  --glass-highlight: #ffffffeb;
+  --glass-shadow: #38657616;
+  --glass-shadow-hover: #38657629;
+  --glass-line: #2d626527;
+  --glass-active: #ffffffa8;
+  --glass-accent: #246b64;
+  --glass-muted: #456360;
+  --glass-lens-fill:
+    radial-gradient(ellipse at 22% 8%, #ffffffed, transparent 46%),
+    radial-gradient(ellipse at 73% 88%, #97baf48a, transparent 63%),
+    linear-gradient(138deg, #ecfffb83 9%, #ffffff25 43%, #adf1db92 79%, #e7fcffda);
+  --glass-lens-shadow:
+    inset 2px 3px 8px #ffffffed,
+    inset -2px -6px 12px #397dba58,
+    inset 0 -16px 32px #f2ffff85,
+    7px 15px 28px #24667f26;
+}
+
+.dark {
+  --glass-canvas:
+    radial-gradient(ellipse 46rem 32rem at 15% 10rem, #254a47 0%, transparent 87%),
+    radial-gradient(ellipse 47rem 34rem at 91% 15rem, #314862 0%, transparent 86%),
+    linear-gradient(150deg, #202b31 0%, #222e37 48rem, #202a30 88rem);
+  --glass-fill: linear-gradient(145deg, #31474bc9, #25363fe8);
+  --glass-fill-strong: linear-gradient(145deg, #34494ee8, #26343feb);
+  --glass-fill-hover: linear-gradient(145deg, #3b5359ed, #2e424df0);
+  --glass-border: #dff8ff2d;
+  --glass-border-hover: #c2f1f477;
+  --glass-highlight: #edfffc32;
+  --glass-shadow: #08161d44;
+  --glass-shadow-hover: #08161d66;
+  --glass-line: #c8e7ea33;
+  --glass-active: #ccf6f42b;
+  --glass-accent: #b4ebdd;
+  --glass-muted: #bbd2d1;
+  --glass-lens-fill:
+    radial-gradient(ellipse at 22% 8%, #d6fffdb5, transparent 46%),
+    radial-gradient(ellipse at 73% 88%, #89aafa80, transparent 63%),
+    linear-gradient(138deg, #93f5e37a 9%, #84b6c91e 43%, #7dccc887 79%, #b2dfedaf);
+  --glass-lens-shadow:
+    inset 2px 3px 8px #d9fffdad,
+    inset -2px -6px 12px #172b5170,
+    inset 0 -16px 32px #afd7e05a,
+    7px 15px 28px #091a3063;
+}
+
+body {
+  background: var(--glass-canvas);
+}
+
+.glass-surface {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 2px 5px var(--glass-shadow),
+    0 12px 32px var(--glass-shadow);
+}
+
+.glass-frosted {
+  background: var(--glass-fill-strong);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-frosted {
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+}
+
+.glass-interactive {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-interactive:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-fill-hover);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 3px 8px var(--glass-shadow),
+    0 12px 30px var(--glass-shadow-hover);
+}
+
+.glass-interactive:focus-visible,
+.glass-nav-control:focus-visible {
+  outline: 2px solid var(--glass-accent);
+  outline-offset: 3px;
+}
+
+.glass-nav-control {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--glass-muted);
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-nav-control:hover,
+.glass-nav-control[aria-current],
+.glass-nav-control[aria-pressed="true"] {
+  background: var(--glass-active);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 6px var(--glass-shadow);
+  color: var(--glass-accent);
+}
+
+.glass-pill {
+  background: var(--glass-active);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 6px var(--glass-shadow);
+}
+
+.glass-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 20rem;
+  padding: clamp(1.5rem, 5.3vw, 4rem);
+  border-radius: clamp(1.75rem, 4vw, 2.75rem);
+  background:
+    radial-gradient(ellipse at 86% 20%, rgb(172 230 236 / 45%), transparent 65%),
+    var(--glass-fill);
+}
+
+.dark .glass-hero {
+  background:
+    radial-gradient(ellipse at 86% 20%, rgb(89 148 168 / 24%), transparent 65%),
+    var(--glass-fill);
+}
+
+.glass-lens-group {
+  position: absolute;
+  z-index: -1;
+  width: min(49%, 30rem);
+  aspect-ratio: 1.18;
+  inset-inline-end: 2%;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.glass-lens-group::before {
+  position: absolute;
+  inset: 14% 2% 9% 7%;
+  content: "";
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #7edbcdbf, #80b7ed66 48%, transparent 72%);
+  filter: blur(18px);
+}
+
+.glass-lens {
+  position: absolute;
+  display: block;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-lens-fill);
+  box-shadow: var(--glass-lens-shadow);
+}
+
+.glass-lens--back {
+  inset: 14% 13% 28% 23%;
+  border-radius: 49% 51% 52% 48% / 51% 48% 52% 49%;
+  transform: rotate(-23deg);
+}
+
+.glass-lens--front {
+  inset: 29% 8% 12% 15%;
+  border-radius: 49% 51% 45% 55% / 45% 53% 47% 55%;
+  transform: rotate(16deg);
+}
+
+.glass-lens--small {
+  inset: 17% 9% auto auto;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+@media (max-width: 639px) {
+  .glass-hero {
+    min-height: 16rem;
+  }
+
+  .glass-lens-group {
+    width: 55%;
+    inset-inline-end: -14%;
+    opacity: 0.58;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .glass-interactive,
+  .glass-nav-control {
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import Link from "next/link";
 import Chip from "./article_chip";
@@ -15,13 +16,14 @@ const ArticleCard = ({ type, title, published, url, category, icon }: Article) =
   const platformIcon = type === "Blog" || type === "Post" ? null : platformIcons[type];
   const source = type === "Blog" ? "このブログ" : type === "Post" ? new URL(url).hostname : type;
   const date = published.slice(0, 10);
+  const LinkIcon = url.startsWith("/") ? ChevronRightIcon : ArrowUpRightIcon;
 
   return (
     <Link
       href={url}
-      className="group flex items-center gap-3 rounded-sg-lg border border-white/80 bg-white/80 p-4 transition-colors duration-200 hover:border-sg-green-300 dark:border-(--sg-color-border-default) dark:bg-sg-dark-surface/80 dark:hover:border-(--sg-color-border-strong) dark:hover:bg-sg-dark-surface sm:gap-4"
+      className="glass-surface glass-interactive group flex min-h-19 items-center gap-3 rounded-[1.35rem] p-3 sm:min-h-21 sm:gap-4 sm:rounded-[1.6rem] sm:px-4"
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sg-md bg-sg-green-100/80 dark:bg-sg-dark-subtle sm:h-12 sm:w-12" aria-hidden="true">
+      <span className="glass-pill grid size-10 shrink-0 place-items-center rounded-[0.95rem] sm:size-12" aria-hidden="true">
         {platformIcon ? (
           <Image src={platformIcon} alt="" width={28} height={28} className="object-contain" />
         ) : (
@@ -29,15 +31,16 @@ const ArticleCard = ({ type, title, published, url, category, icon }: Article) =
         )}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="break-words font-body text-sg-base font-bold leading-snug text-sg-gray-950 transition-colors duration-200 group-hover:text-sg-green-600 dark:text-sg-gray-100 dark:group-hover:text-sg-green-300">
+        <span className="break-words font-display text-sg-base leading-snug font-bold group-hover:text-(--glass-accent) sm:text-sg-md">
           {title}
         </span>
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sg-xs text-sg-gray-600 dark:text-sg-gray-300">
+        <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sg-xs text-(--glass-muted)">
           <time dateTime={date} className="font-mono">{date}</time>
           <span>{source}</span>
           {category && <Chip category={category} />}
         </span>
       </span>
+      <LinkIcon aria-hidden="true" className="size-4 shrink-0 text-(--glass-muted) group-hover:text-(--glass-accent) sm:mr-1" />
     </Link>
   );
 };

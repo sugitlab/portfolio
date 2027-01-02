@@ -3,7 +3,7 @@ export default function QuestionBoxLink() {
     <a
       href="https://note.com/qa/sugitlab"
       aria-label="note質問箱"
-      className="group fixed right-[calc(1rem_+_env(safe-area-inset-right))] bottom-[calc(1rem_+_env(safe-area-inset-bottom))] z-40 inline-flex min-h-12 items-center gap-2 rounded-full border border-sg-green-200 bg-white py-1.5 pr-3.5 pl-2 font-display text-sg-sm font-bold text-sg-gray-950 shadow-sg-md transition-colors hover:border-sg-green-500 hover:bg-sg-green-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sg-green-600 dark:border-(--sg-color-border-default) dark:bg-sg-dark-surface dark:text-sg-gray-100 dark:hover:border-(--sg-color-border-strong) dark:hover:bg-sg-dark-subtle dark:focus-visible:outline-sg-green-300"
+      className="glass-surface glass-frosted glass-interactive group fixed right-[calc(1rem_+_env(safe-area-inset-right))] bottom-[calc(1rem_+_env(safe-area-inset-bottom))] z-40 inline-flex min-h-12 items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2 font-display text-sg-sm font-bold"
     >
       <span aria-hidden="true" className="relative size-10 shrink-0">
         <span className="absolute inset-x-[5px] bottom-px h-[19px] rounded-b-[5px] border border-sg-green-400 bg-sg-green-100" />

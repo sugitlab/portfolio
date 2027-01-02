@@ -12,12 +12,10 @@ import { SITE_URL } from "../../lib/constants";
 
 const BackTo = () => {
   return (
-    <div className="flex py-4">
-      <Link href="/">
-        <span className="flex items-center gap-2 font-display font-bold text-sg-sm text-sg-gray-500 dark:text-sg-gray-300 hover:text-sg-green-600 dark:hover:text-sg-green-300 transition-colors duration-200 cursor-pointer">
-          <TiArrowBack size={20} />
-          記事一覧に戻る
-        </span>
+    <div className="flex py-3">
+      <Link href="/" className="glass-surface glass-interactive inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-display text-sg-sm font-bold text-(--glass-accent)">
+        <TiArrowBack size={18} aria-hidden="true" />
+        記事一覧に戻る
       </Link>
     </div>
   );
@@ -54,18 +52,19 @@ const Post = (props: PostProps) => {
         pageImgHeight={630}
       />
       <BackTo />
-      <article className="text-sg-gray-950 dark:text-sg-gray-100 znc bg-white/70 dark:bg-sg-dark-surface/80 rounded-sg-lg border border-white/80 dark:border-(--sg-color-border-default) px-5 py-6 md:px-8 md:py-8 shadow-sg-sm backdrop-blur-sm">
-        {/* Post header */}
-        <div className="flex flex-row items-center gap-4 mb-4">
-          <div className="w-16 flex-shrink-0">{getIcon(props.icon, 64)}</div>
-          <h1 className="font-display font-bold text-sg-2xl md:text-sg-3xl text-sg-gray-950 dark:text-sg-gray-100 tracking-tight leading-tight">
-            {props.title}
-          </h1>
-        </div>
-        <p className="font-mono text-sg-xs text-sg-gray-500 dark:text-sg-gray-400 tracking-wide mb-8 border-b border-sg-green-100 dark:border-(--sg-color-border-default) pb-4">
-          {formattedDate}
-        </p>
-        <div dangerouslySetInnerHTML={{ __html: props.contentHtml }} />
+      <article className="glass-surface glass-frosted my-2 rounded-[1.75rem] px-5 py-6 sm:rounded-[2rem] sm:px-9 sm:py-9">
+        <header className="mb-7 border-b border-(--glass-line) pb-5">
+          <div className="mb-4 flex items-center gap-3 sm:gap-4">
+            <div className="glass-pill grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" aria-hidden="true">
+              {getIcon(props.icon, 32)}
+            </div>
+            <h1 className="min-w-0 break-words font-display text-sg-xl leading-tight font-bold tracking-tight sm:text-sg-3xl">
+              {props.title}
+            </h1>
+          </div>
+          <p className="font-mono text-sg-xs tracking-wide text-(--glass-muted)">{formattedDate}</p>
+        </header>
+        <div className="znc" dangerouslySetInnerHTML={{ __html: props.contentHtml }} />
       </article>
       <BackTo />
     </>

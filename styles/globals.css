@@ -173,19 +173,8 @@
     font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--sg-color-text-primary);
-    background:
-      radial-gradient(circle at 10% 0%, rgba(201, 241, 228, 0.55), transparent 32rem),
-      radial-gradient(circle at 90% 8%, rgba(201, 237, 251, 0.60), transparent 34rem),
-      linear-gradient(180deg, #FDFEFC 0%, var(--sg-color-bg-base) 42%, #F4FAF8 100%);
     -webkit-font-smoothing: antialiased;
     @apply text-sg-gray-950 dark:text-sg-gray-100;
-  }
-
-  .dark body {
-    background:
-      radial-gradient(circle at 10% 0%, rgb(161 228 209 / 13%), transparent 32rem),
-      radial-gradient(circle at 90% 8%, rgb(157 221 243 / 13%), transparent 34rem),
-      linear-gradient(180deg, #263135 0%, var(--sg-color-bg-base) 42%, #1C2529 100%);
   }
 
   *:focus-visible {

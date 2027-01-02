@@ -13,7 +13,7 @@ const DarkModeButton = () => {
       aria-label="ダークモード"
       aria-pressed={isDarkMode}
       onClick={() => toggle(!isDarkMode)}
-      className="rounded-full p-2 text-sg-gray-600 hover:bg-sg-green-100 hover:text-sg-green-600 dark:text-sg-gray-300 dark:hover:bg-sg-green-300/12 dark:hover:text-sg-green-200 transition-colors duration-200"
+      className="glass-nav-control ml-0.5 grid size-9 shrink-0 place-items-center sm:ml-2 sm:size-10"
     >
       {isDarkMode ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
     </button>
@@ -34,13 +34,13 @@ export default function Navbar({ noLink }: NavbarProps) {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/70 bg-white/75 backdrop-blur-md dark:border-(--sg-color-border-default) dark:bg-sg-dark-base/75">
-      <div className="mx-auto flex w-full max-w-3xl items-center gap-1 px-3 py-3 sm:gap-3 sm:px-4 md:px-6">
+    <nav aria-label="メインメニュー" className="sticky top-2 z-50 mx-auto w-full max-w-6xl px-3 pt-3 sm:top-3 sm:px-6 sm:pt-5">
+      <div className="glass-surface glass-frosted flex min-h-13 items-center gap-0.5 rounded-full px-2 sm:min-h-15 sm:gap-1.5 sm:px-3">
         <Link
           href="/"
-          className="mr-auto shrink-0 font-display text-sg-md font-bold tracking-tight text-sg-gray-950 transition-colors duration-200 hover:text-sg-green-600 dark:text-sg-gray-100 dark:hover:text-sg-green-200"
+          className="mr-auto shrink-0 rounded-full px-2 py-2 font-display text-sg-md font-bold tracking-tight text-sg-gray-950 hover:text-(--glass-accent) dark:text-sg-gray-100 sm:px-3 sm:text-sg-lg"
         >
-          sugitlab<span className="text-sg-green-500 dark:text-sg-green-200">.</span>
+          sugitlab<span className="text-(--glass-accent)">.</span>
         </Link>
         {!noLink &&
           menu.map(({ href, label, activeSection }) => (
@@ -48,7 +48,7 @@ export default function Navbar({ noLink }: NavbarProps) {
               key={href}
               href={href}
               aria-current={pathname === href ? "page" : activeSection ? "location" : undefined}
-              className="shrink-0 whitespace-nowrap rounded-full px-2 py-2 font-display text-sg-sm font-bold text-sg-gray-700 transition-colors duration-200 hover:bg-sg-green-100 [&[aria-current]]:bg-sg-green-100 sm:px-3 dark:text-sg-gray-300 dark:hover:bg-sg-green-300/12 dark:[&[aria-current]]:bg-sg-green-300/12 dark:[&[aria-current]]:text-sg-green-200"
+              className="glass-nav-control shrink-0 whitespace-nowrap px-2 py-2 font-display text-sg-sm font-bold sm:px-4"
             >
               {label}
             </Link>

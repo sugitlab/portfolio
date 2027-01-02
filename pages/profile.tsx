@@ -24,10 +24,10 @@ const ProfileContent = (props: ProfileContentProps) => {
       </div>
       {/* Content */}
       <div className="flex-1 pb-8">
-        <h3 className="font-display font-bold text-sg-md text-sg-gray-950 dark:text-sg-gray-100 mb-1">
+        <h2 className="mb-1 font-display text-sg-lg font-bold">
           {props.title}
-        </h3>
-        <p className="font-body text-sg-base text-sg-gray-600 dark:text-sg-gray-400 leading-relaxed mb-3">
+        </h2>
+        <p className="mb-3 text-sg-base leading-relaxed text-(--glass-muted)">
           {props.body}
         </p>
         {props.element && <div>{props.element}</div>}
@@ -73,7 +73,7 @@ const ProfileLine = () => {
   ];
 
   return (
-    <div className="relative">
+    <div className="glass-surface rounded-[1.75rem] p-5 sm:p-8">
       <ProfileContent
         title={t.PROFILE_1_HEAD}
         body={t.PROFILE_1}
@@ -120,7 +120,7 @@ const ProfileLine = () => {
             {histories.map((item, index) => (
               <div
                 key={index}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 rounded-sg-md bg-white/75 dark:bg-sg-dark-surface/80 border border-white/80 dark:border-(--sg-color-border-default)"
+                className="glass-pill flex flex-col rounded-sg-md p-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <span className="font-body font-semibold text-sg-sm text-sg-gray-700 dark:text-sg-gray-200">
                   {item.link ? (
@@ -152,7 +152,7 @@ const Profile = () => {
   return (
     <>
       <Seo pageTitle="著者について" pageDescription="sugitの自己紹介と経歴。" />
-      <h1 className="mb-6 font-display text-sg-3xl font-bold tracking-tight text-sg-gray-950 dark:text-sg-gray-100">
+      <h1 className="mb-7 font-display text-sg-3xl font-bold tracking-tight sm:mb-9 sm:text-sg-5xl">
         著者について
       </h1>
       <div className="mb-8">
@@ -161,7 +161,7 @@ const Profile = () => {
       <ProfileLine />
       <Link
         href="/slides"
-        className="font-bold text-sg-green-600 underline underline-offset-4 dark:text-sg-green-300"
+        className="glass-surface glass-interactive mt-5 inline-flex rounded-full px-4 py-2.5 text-sg-sm font-bold text-(--glass-accent)"
       >
         登壇スライドを見る
       </Link>
